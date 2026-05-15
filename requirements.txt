@@ -1,0 +1,28 @@
+# HuggingFace Spaces reads this file to install dependencies.
+# Keep in sync with environment.yml.
+
+# LangChain
+langchain>=0.3
+langchain-community>=0.3
+langchain-huggingface>=0.1
+langchain-pinecone>=0.2
+
+# HuggingFace Hub (for downloading embedding model weights)
+huggingface_hub>=0.23,<0.25
+
+# LLM inference via Groq (free tier — replaces HF serverless API)
+groq
+
+# Vector store
+pinecone>=5.0
+
+# Embeddings (local sentence-transformers — no GPU needed)
+sentence-transformers>=3.0
+
+# Pin starlette: 0.41+ dropped the old TemplateResponse(name, context) API
+# that gradio 4.44 relies on. 0.40.x is the last version that supports it
+# and is still compatible with fastapi 0.115.x (requires starlette>=0.40).
+starlette>=0.40.0,<0.41.0
+
+# Utilities
+python-dotenv

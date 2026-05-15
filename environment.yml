@@ -1,0 +1,29 @@
+name: boardgame
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      # LangChain core + integrations
+      - langchain>=0.3
+      - langchain-community>=0.3
+      - langchain-huggingface>=0.1   # HuggingFace embeddings + LLM endpoint
+      - langchain-pinecone>=0.2      # Pinecone vector store integration
+
+      # Vector store
+      - pinecone>=5.0                # Pinecone unified client
+
+      # Embeddings (local, no GPU needed)
+      - sentence-transformers>=3.0   # BAAI/bge-base-en-v1.5
+
+      # Data processing (for process_kaggle.py)
+      - pandas>=2.0
+      - tqdm
+
+      # Gradio UI
+      - gradio
+
+      # Utilities
+      - python-dotenv
